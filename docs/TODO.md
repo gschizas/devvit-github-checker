@@ -5,8 +5,8 @@ New feature: `src/features/github-checker/`. On each new submission linking to a
 ## Behavior
 
 ### Trigger
-- `onPostSubmit` (add handler to `src/routes/triggers.ts` via `runFeatureSafely`).
-- Skip when disabled, when the author is a moderator (same approach as banned-words), or when the post has no URL.
+- `onPostSubmit` (add handler to `src/routes/triggers.ts` via `runSafely`).
+- Skip when disabled, when the author is a moderator, or when the post has no URL.
 - Parse `post.url`: only `https://github.com/{owner}/{repo}` (optional `www.`, trailing path, `.git`, query or fragment is ignored). Anything else is ignored (decided; non-repo links are already blocked by native Reddit controls).
 
 ### Rule 1: remove (any one is enough; all thresholds configurable)
